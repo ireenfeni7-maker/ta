@@ -1,6 +1,6 @@
 #EXTM3U
 #EXTINF:-1,&PICTURES HD
-http://tv.cloudcdn.me:80/live.ts?mac=00:1A:79:0E:F8:A1&deviceMac=00:1A:79:0E:F8:A1&channelId=139&uid=15301&extension=m3u8
+http://tv.cloudcdn.me:80/live.ts?mac=00:1A:79:0E:F8:A1&deviceMac=00:1A:79:0E:F8:A1&channelId=132225&uid=15301&extension=m3u8
 #EXTINF:-1,&TV HD
 http://tv.cloudcdn.me:80/live.ts?mac=00:1A:79:0E:F8:A1&deviceMac=00:1A:79:0E:F8:A1&channelId=140&uid=15301&extension=m3u8
 #EXTINF:-1,ANIMAL PLANET HINDI
