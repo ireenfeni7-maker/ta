@@ -65,13 +65,15 @@ jobs:
                       flags=re.MULTILINE
                   )
 
-              # ২. mac= এবং deviceMac= পরিবর্তন
+              # ২. ডাবল MAC ঠিক করা: deviceMac= থাকলে অতিরিক্ত mac= মুছে ফেলা
+              if "deviceMac=" in updated:
+                  updated = re.sub(r"\?mac=[^&\s\r\n]+&", "?", updated)
+                  updated = re.sub(r"&mac=[^&\s\r\n]+", "", updated)
+              else:
+                  updated = re.sub(r"([?&])mac=", r"\1deviceMac=", updated)
+
+              # ৩. শুধু deviceMac= এ নতুন MAC এড্রেস বসানো
               if new_mac:
-                  updated = re.sub(
-                      r"(mac=)([^&\s\r\n]+)",
-                      lambda m: f"{m.group(1)}{new_mac}",
-                      updated
-                  )
                   updated = re.sub(
                       r"(deviceMac=)([^&\s\r\n]+)",
                       lambda m: f"{m.group(1)}{new_mac}",
@@ -82,7 +84,7 @@ jobs:
                   with open(filepath, "w", encoding="utf-8") as f:
                       f.write(updated)
 
-              # ৩. playlist.m3u এর জন্য চ্যানেলের নাম ও স্ট্রিম লিংক সংগ্রহ
+              # ৪. playlist.m3u এর জন্য চ্যানেলের নাম ও স্ট্রিম লিংক সংগ্রহ
               channel_name = os.path.splitext(filepath)[0].replace("_", " ")
               match = re.search(r"^(https?://[^\s\r\n]+)$", updated, flags=re.MULTILINE)
               if match:
@@ -100,7 +102,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add -- *.m3u8 playlist.m3u
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update MAC/URL and rebuild playlist.m3u"
+            git commit -m "Auto-update deviceMac/URL and rebuild playlist.m3u"
             git push
           else
             echo "No changes detected."
