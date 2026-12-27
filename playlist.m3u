@@ -13,6 +13,8 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=12217&uid
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=153&uid=15301&extension=m3u8
 #EXTINF:-1,COLORS CINEPLEX HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=470&uid=15301&extension=m3u8
+#EXTINF:-1,COLORS CINEPLEX SUPERHITS HD
+http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=62413&uid=15301&extension=m3u8
 #EXTINF:-1,COLORS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=160&uid=15301&extension=m3u8
 #EXTINF:-1,COLORS INFINITY HD
