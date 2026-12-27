@@ -1,2 +1,2 @@
-BASE_URL=http://line.tivi-one.net:80/play/live.php
-MAC_ADDRESS=00:1A:79:1D:12:35
+BASE_URL=http://tv.cloudcdn.me:80/live.ts
+MAC_ADDRESS=00:1A:79:0E:F8:A1
