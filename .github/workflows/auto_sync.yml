@@ -21,6 +21,7 @@ on:
       - main
     paths:
       - '*.m3u8'
+      - 'custom_logos/**'
 
 permissions:
   contents: write
@@ -58,6 +59,7 @@ jobs:
           import glob
           import difflib
           import subprocess
+          from urllib.parse import quote
           import requests
 
           new_mac = os.environ.get("NEW_MAC", "").strip()
@@ -100,6 +102,63 @@ jobs:
 
           def norm_singular(text):
               return re.sub(r"\bsports\b", "sport", norm(text))
+
+          def custom_norm(text):
+              t = text.lower().replace("&", " and ")
+              t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+              t = re.sub(r"\bsports\b", "sport", t)
+              t = re.sub(r"\bmovies\b", "movie", t)
+              t = re.sub(r"\bchannels\b", "channel", t)
+              return t
+
+          # --- custom_logos ফোল্ডার স্ক্যান (case-insensitive ও sport/sports সাপোর্ট) ---
+          custom_exact = {}
+          custom_nospace = {}
+          custom_items = []
+          if os.path.isdir("custom_logos"):
+              for fname in sorted(os.listdir("custom_logos")):
+                  fpath = os.path.join("custom_logos", fname)
+                  if not os.path.isfile(fpath):
+                      continue
+                  stem, ext = os.path.splitext(fname)
+                  if ext.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".svg"):
+                      continue
+                  cn = custom_norm(stem)
+                  c_nsp = nospace(cn)
+                  nums = re.findall(r"\d+", cn)
+                  tokens = set(cn.split())
+                  if cn and cn not in custom_exact:
+                      custom_exact[cn] = fname
+                  if c_nsp and c_nsp not in custom_nospace:
+                      custom_nospace[c_nsp] = fname
+                  custom_items.append((cn, tokens, nums, fname))
+
+          def find_custom_logo(name_no_ext, base_name):
+              candidates = [
+                  custom_norm(name_no_ext),
+                  custom_norm(base_name),
+                  re.sub(r"\s+channel$", "", custom_norm(base_name)).strip()
+              ]
+              for c in candidates:
+                  if c in custom_exact:
+                      return f"custom_logos/{quote(custom_exact[c])}"
+                  c_nsp = nospace(c)
+                  if c_nsp in custom_nospace:
+                      return f"custom_logos/{quote(custom_nospace[c_nsp])}"
+
+              base_cn = custom_norm(base_name)
+              base_tokens = set(base_cn.split())
+              base_nums = re.findall(r"\d+", base_cn)
+              best_match = None
+              best_len = 0
+              for cn, tokens, nums, fname in custom_items:
+                  if len(tokens) >= 2 and nums == base_nums and tokens.issubset(base_tokens):
+                      if len(tokens) > best_len:
+                          best_len = len(tokens)
+                          best_match = fname
+              if best_match:
+                  return f"custom_logos/{quote(best_match)}"
+              return None
 
           exact_index = {}
           nospace_index = {}
@@ -189,7 +248,6 @@ jobs:
               "series": "Entertainment"
           }
 
-          # ক্রম অনুযায়ী চেক করা হবে (যেমন: Discovery Kids আগে Kids এ যাবে, তারপর Documentary)
           KEYWORD_CATS = [
               ("Sports", [
                   "sport", "sports", "cricket", "football", "espn", "bein", "willow",
@@ -238,12 +296,15 @@ jobs:
               return "Entertainment"
 
           # --- ৪. লোগো চেক, ডাউনলোড ও সেভ ---
-          def ensure_logo(slug, ch_obj):
-              for folder in ("custom_logos", "logos"):
-                  for ext in ("png", "jpg", "jpeg", "webp"):
-                      existing = f"{folder}/{slug}.{ext}"
-                      if os.path.exists(existing):
-                          return existing
+          def ensure_logo(name_no_ext, base_name, slug, ch_obj):
+              custom_match = find_custom_logo(name_no_ext, base_name)
+              if custom_match:
+                  return custom_match
+
+              for ext in ("png", "jpg", "jpeg", "webp"):
+                  existing = f"logos/{slug}.{ext}"
+                  if os.path.exists(existing):
+                      return existing
 
               if not ch_obj:
                   return None
@@ -326,7 +387,7 @@ jobs:
 
               ch_obj = find_channel(base_name)
               category = detect_category(display_name, ch_obj)
-              logo_path = ensure_logo(slug, ch_obj)
+              logo_path = ensure_logo(name_no_ext, base_name, slug, ch_obj)
 
               tvg_id = ch_obj.get("id", "") if ch_obj else ""
               tvg_logo = f"https://raw.githubusercontent.com/{repo}/main/{logo_path}" if logo_path else ""
