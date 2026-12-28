@@ -22,6 +22,7 @@ on:
     paths:
       - '*.m3u8'
       - 'custom_logos/**'
+      - 'custom_logo/**'
 
 permissions:
   contents: write
@@ -103,6 +104,10 @@ jobs:
           def norm_singular(text):
               return re.sub(r"\bsports\b", "sport", norm(text))
 
+          def sorted_key(text):
+              words = norm_singular(text).split()
+              return " ".join(sorted(words))
+
           def custom_norm(text):
               t = text.lower().replace("&", " and ")
               t = re.sub(r"[^a-z0-9]+", " ", t).strip()
@@ -111,59 +116,68 @@ jobs:
               t = re.sub(r"\bchannels\b", "channel", t)
               return t
 
-          # --- custom_logos ফোল্ডার স্ক্যান (case-insensitive ও sport/sports সাপোর্ট) ---
+          # --- custom_logos / custom_logo ফোল্ডার স্ক্যান ---
           custom_exact = {}
           custom_nospace = {}
           custom_items = []
-          if os.path.isdir("custom_logos"):
-              for fname in sorted(os.listdir("custom_logos")):
-                  fpath = os.path.join("custom_logos", fname)
-                  if not os.path.isfile(fpath):
-                      continue
-                  stem, ext = os.path.splitext(fname)
-                  if ext.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".svg"):
-                      continue
-                  cn = custom_norm(stem)
-                  c_nsp = nospace(cn)
-                  nums = re.findall(r"\d+", cn)
-                  tokens = set(cn.split())
-                  if cn and cn not in custom_exact:
-                      custom_exact[cn] = fname
-                  if c_nsp and c_nsp not in custom_nospace:
-                      custom_nospace[c_nsp] = fname
-                  custom_items.append((cn, tokens, nums, fname))
+          for folder in ("custom_logos", "custom_logo"):
+              if os.path.isdir(folder):
+                  for fname in sorted(os.listdir(folder)):
+                      fpath = os.path.join(folder, fname)
+                      if not os.path.isfile(fpath):
+                          continue
+                      stem, ext = os.path.splitext(fname)
+                      if ext.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".svg"):
+                          continue
+                      rel_encoded = f"{folder}/{quote(fname)}"
+                      cn = custom_norm(stem)
+                      c_nsp = nospace(cn)
+                      nums = re.findall(r"\d+", cn)
+                      tokens = set(cn.split())
+                      if cn and cn not in custom_exact:
+                          custom_exact[cn] = rel_encoded
+                      if c_nsp and c_nsp not in custom_nospace:
+                          custom_nospace[c_nsp] = rel_encoded
+                      custom_items.append((cn, tokens, nums, rel_encoded))
 
-          def find_custom_logo(name_no_ext, base_name):
-              candidates = [
-                  custom_norm(name_no_ext),
-                  custom_norm(base_name),
-                  re.sub(r"\s+channel$", "", custom_norm(base_name)).strip()
-              ]
+          def find_custom_logo(name_no_ext, clean_name, base_name):
+              candidates = []
+              for raw_cand in (name_no_ext, clean_name, base_name):
+                  cn = custom_norm(raw_cand)
+                  if cn:
+                      candidates.append(cn)
+                      stripped_ch = re.sub(r"\s+channel$", "", cn).strip()
+                      if stripped_ch:
+                          candidates.append(stripped_ch)
+
               for c in candidates:
                   if c in custom_exact:
-                      return f"custom_logos/{quote(custom_exact[c])}"
+                      return custom_exact[c]
                   c_nsp = nospace(c)
                   if c_nsp in custom_nospace:
-                      return f"custom_logos/{quote(custom_nospace[c_nsp])}"
+                      return custom_nospace[c_nsp]
 
-              base_cn = custom_norm(base_name)
-              base_tokens = set(base_cn.split())
-              base_nums = re.findall(r"\d+", base_cn)
-              best_match = None
-              best_len = 0
-              for cn, tokens, nums, fname in custom_items:
-                  if len(tokens) >= 2 and nums == base_nums and tokens.issubset(base_tokens):
-                      if len(tokens) > best_len:
-                          best_len = len(tokens)
-                          best_match = fname
-              if best_match:
-                  return f"custom_logos/{quote(best_match)}"
+              for ref_name in (clean_name, base_name):
+                  ref_cn = custom_norm(ref_name)
+                  ref_tokens = set(ref_cn.split())
+                  ref_nums = re.findall(r"\d+", ref_cn)
+                  best_match = None
+                  best_len = 0
+                  for cn, tokens, nums, rel_encoded in custom_items:
+                      if len(tokens) >= 2 and nums == ref_nums and tokens.issubset(ref_tokens):
+                          if len(tokens) > best_len:
+                              best_len = len(tokens)
+                              best_match = rel_encoded
+                  if best_match:
+                      return best_match
               return None
 
+          # --- iptv-org লুকআপ ইনডেক্স ---
           exact_index = {}
           nospace_index = {}
           alt_index = {}
           singular_index = {}
+          sorted_index = {}
 
           for ch in channels_data:
               cid = ch.get("id")
@@ -173,48 +187,63 @@ jobs:
               has_logo = cid in channel_logos
               priority = (1 if has_logo else 0) + (1 if not ch.get("closed") else 0)
 
-              n = norm(cname)
-              if n and (n not in exact_index or priority > exact_index[n][0]):
-                  exact_index[n] = (priority, ch)
-
-              nsp = nospace(cname)
-              if nsp and (nsp not in nospace_index or priority > nospace_index[nsp][0]):
-                  nospace_index[nsp] = (priority, ch)
-
-              ns = norm_singular(cname)
-              if ns and (ns not in singular_index or priority > singular_index[ns][0]):
-                  singular_index[ns] = (priority, ch)
+              for idx, key in (
+                  (exact_index, norm(cname)),
+                  (nospace_index, nospace(cname)),
+                  (singular_index, norm_singular(cname)),
+                  (sorted_index, sorted_key(cname)),
+              ):
+                  if key and (key not in idx or priority > idx[key][0]):
+                      idx[key] = (priority, ch)
 
               for alt in ch.get("alt_names") or []:
-                  na = norm(alt)
-                  if na and (na not in alt_index or priority > alt_index[na][0]):
-                      alt_index[na] = (priority, ch)
-                  na_sp = nospace(alt)
-                  if na_sp and (na_sp not in nospace_index or priority > nospace_index[na_sp][0]):
-                      nospace_index[na_sp] = (priority, ch)
+                  for idx, key in (
+                      (alt_index, norm(alt)),
+                      (nospace_index, nospace(alt)),
+                      (sorted_index, sorted_key(alt)),
+                  ):
+                      if key and (key not in idx or priority > idx[key][0]):
+                          idx[key] = (priority, ch)
 
           all_names = list(exact_index.keys())
 
-          # --- ২. নামের অতিরিক্ত ট্যাগ বাদ দিয়ে মূল নাম বের করা ---
-          STRIP_TAGS = {
+          # --- ২. কোয়ালিটি ট্যাগ বনাম ভাষা ট্যাগ আলাদা করে নাম বের করা ---
+          QUALITY_TAGS = {
               "fhd", "uhd", "hd", "sd", "4k", "8k", "1080p", "720p", "480p",
               "hevc", "h265", "h264", "raw", "vip", "bk", "backup", "alt",
               "uk", "us", "usa", "nz", "au", "aus", "ca", "in", "ind", "bd",
-              "pk", "eu", "asia", "me", "put", "intl", "global",
+              "pk", "eu", "asia", "me", "put", "intl", "global"
+          }
+
+          LANG_TAGS = {
               "english", "eng", "hindi", "hin", "bangla", "bengali", "ben",
               "urdu", "tamil", "telugu", "malayalam", "kannada", "marathi", "punjabi"
           }
 
-          def get_base_name(filename_no_ext):
+          MULTI_LANG_BRANDS = (
+              "discovery", "national geographic", "nat geo", "animal planet",
+              "history", "tlc", "cartoon network", "nickelodeon", "nick",
+              "disney", "sony bbc earth", "travelxp", "fox life", "hbo"
+          )
+
+          def get_names(filename_no_ext):
               raw = filename_no_ext.replace("_", " ").replace("-", " ")
               raw = re.sub(r"[()\[\]|]", " ", raw)
-              words = [w for w in raw.split() if w.lower() not in STRIP_TAGS]
-              base = " ".join(words).strip()
-              return base if base else raw.strip()
+              words = [w for w in raw.split() if w.lower() not in QUALITY_TAGS]
+              clean_name = " ".join(words).strip() or raw.strip()
 
-          def find_channel(base_name):
-              n = norm(base_name)
-              nsp = nospace(base_name)
+              low_clean = clean_name.lower()
+              if any(low_clean.startswith(b) for b in MULTI_LANG_BRANDS):
+                  no_lang_words = [w for w in words if w.lower() not in LANG_TAGS]
+                  base_name = " ".join(no_lang_words).strip() or clean_name
+              else:
+                  base_name = clean_name
+              return clean_name, base_name
+
+          def find_channel(name_to_find):
+              n = norm(name_to_find)
+              nsp = nospace(name_to_find)
+              sk = sorted_key(name_to_find)
               if n in exact_index:
                   return exact_index[n][1]
               if nsp in nospace_index:
@@ -223,9 +252,11 @@ jobs:
                   return alt_index[n][1]
               if f"{n} channel" in exact_index:
                   return exact_index[f"{n} channel"][1]
-              ns = norm_singular(base_name)
+              ns = norm_singular(name_to_find)
               if ns in singular_index:
                   return singular_index[ns][1]
+              if sk in sorted_index:
+                  return sorted_index[sk][1]
               matches = difflib.get_close_matches(n, all_names, n=1, cutoff=0.90)
               if matches:
                   return exact_index[matches[0]][1]
@@ -276,11 +307,12 @@ jobs:
                   "history", "tlc", "science", "wildlife", "travel"
               ]),
               ("Entertainment", [
-                  "star plus", "starplus", "star jalsha", "star bharat", "star utsav",
-                  "zee tv", "zeetv", "zee bangla", "zee anmol", "colors", "sony sab",
-                  "sony aath", "sony entertainment", "sony tv", "set hd", "&tv", "and tv",
-                  "btv", "channel i", "ntv", "atn bangla", "rtv", "banglavision",
-                  "maasranga", "boishakhi", "deepto", "ekushey", "nagorik", "sa tv", "asian tv"
+                  "star plus", "starplus", "star jalsha", "star bharat", "star utsav", "star vijay", "star maa",
+                  "zee tv", "zeetv", "zee bangla", "zee tamil", "zee telugu", "zee kannada", "zee marathi",
+                  "zee punjabi", "zee sarthak", "zee anmol", "colors", "sony sab", "sony aath",
+                  "sony entertainment", "sony tv", "set hd", "&tv", "and tv", "sun tv", "sun bangla",
+                  "vijay tv", "asianet", "gemini tv", "btv", "channel i", "ntv", "atn bangla",
+                  "rtv", "banglavision", "maasranga", "boishakhi", "deepto", "ekushey", "nagorik", "sa tv", "asian tv"
               ])
           ]
 
@@ -296,16 +328,19 @@ jobs:
               return "Entertainment"
 
           # --- ৪. লোগো চেক, ডাউনলোড ও সেভ ---
-          def ensure_logo(name_no_ext, base_name, slug, ch_obj):
-              custom_match = find_custom_logo(name_no_ext, base_name)
+          def ensure_logo(name_no_ext, clean_name, base_name, slug, ch_obj):
+              # ১) আগে কাস্টম ফোল্ডার চেক করা
+              custom_match = find_custom_logo(name_no_ext, clean_name, base_name)
               if custom_match:
                   return custom_match
 
+              # ২) কাস্টম ফোল্ডারে না থাকলে আগে সেভ হওয়া logos/ চেক করা
               for ext in ("png", "jpg", "jpeg", "webp"):
                   existing = f"logos/{slug}.{ext}"
                   if os.path.exists(existing):
                       return existing
 
+              # ৩) কোথাও না থাকলে iptv-org থেকে অটো ডাউনলোড করে logos/ এ সেভ করা
               if not ch_obj:
                   return None
               cid = ch_obj.get("id")
@@ -382,12 +417,12 @@ jobs:
 
               name_no_ext = os.path.splitext(filepath)[0]
               display_name = name_no_ext.replace("_", " ").strip()
-              base_name = get_base_name(name_no_ext)
+              clean_name, base_name = get_names(name_no_ext)
               slug = re.sub(r"[^a-z0-9]+", "_", base_name.lower()).strip("_")
 
-              ch_obj = find_channel(base_name)
+              ch_obj = find_channel(base_name) or find_channel(clean_name)
               category = detect_category(display_name, ch_obj)
-              logo_path = ensure_logo(name_no_ext, base_name, slug, ch_obj)
+              logo_path = ensure_logo(name_no_ext, clean_name, base_name, slug, ch_obj)
 
               tvg_id = ch_obj.get("id", "") if ch_obj else ""
               tvg_logo = f"https://raw.githubusercontent.com/{repo}/main/{logo_path}" if logo_path else ""
