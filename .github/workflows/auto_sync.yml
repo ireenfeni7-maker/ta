@@ -67,7 +67,6 @@ jobs:
 
           os.makedirs("logos", exist_ok=True)
 
-          # চেকবক্সে টিক দেওয়া থাকলে আগের অটো-ডাউনলোড করা লোগো মুছে ফেলা
           if clear_auto_logos:
               print("Clearing old auto-downloaded logos in logos/ folder...")
               for old_file in glob.glob("logos/*"):
@@ -96,10 +95,14 @@ jobs:
               t = re.sub(r"[^a-z0-9\s]", " ", t)
               return re.sub(r"\s+", " ", t).strip()
 
+          def nospace(text):
+              return re.sub(r"[^a-z0-9]", "", text.lower())
+
           def norm_singular(text):
               return re.sub(r"\bsports\b", "sport", norm(text))
 
           exact_index = {}
+          nospace_index = {}
           alt_index = {}
           singular_index = {}
 
@@ -115,6 +118,10 @@ jobs:
               if n and (n not in exact_index or priority > exact_index[n][0]):
                   exact_index[n] = (priority, ch)
 
+              nsp = nospace(cname)
+              if nsp and (nsp not in nospace_index or priority > nospace_index[nsp][0]):
+                  nospace_index[nsp] = (priority, ch)
+
               ns = norm_singular(cname)
               if ns and (ns not in singular_index or priority > singular_index[ns][0]):
                   singular_index[ns] = (priority, ch)
@@ -123,6 +130,9 @@ jobs:
                   na = norm(alt)
                   if na and (na not in alt_index or priority > alt_index[na][0]):
                       alt_index[na] = (priority, ch)
+                  na_sp = nospace(alt)
+                  if na_sp and (na_sp not in nospace_index or priority > nospace_index[na_sp][0]):
+                      nospace_index[na_sp] = (priority, ch)
 
           all_names = list(exact_index.keys())
 
@@ -145,8 +155,11 @@ jobs:
 
           def find_channel(base_name):
               n = norm(base_name)
+              nsp = nospace(base_name)
               if n in exact_index:
                   return exact_index[n][1]
+              if nsp in nospace_index:
+                  return nospace_index[nsp][1]
               if n in alt_index:
                   return alt_index[n][1]
               if f"{n} channel" in exact_index:
@@ -154,12 +167,12 @@ jobs:
               ns = norm_singular(base_name)
               if ns in singular_index:
                   return singular_index[ns][1]
-              matches = difflib.get_close_matches(n, all_names, n=1, cutoff=0.88)
+              matches = difflib.get_close_matches(n, all_names, n=1, cutoff=0.90)
               if matches:
                   return exact_index[matches[0]][1]
               return None
 
-          # --- ৩. ক্যাটাগরি নির্ধারণ ---
+          # --- ৩. সঠিক ক্যাটাগরি নির্ধারণ ---
           CAT_MAP = {
               "sports": "Sports",
               "documentary": "Documentary",
@@ -176,30 +189,56 @@ jobs:
               "series": "Entertainment"
           }
 
+          # ক্রম অনুযায়ী চেক করা হবে (যেমন: Discovery Kids আগে Kids এ যাবে, তারপর Documentary)
           KEYWORD_CATS = [
-              ("Sports", ["sport", "sports", "cricket", "football", "espn", "bein", "willow", "sony ten", "star sports", "t sports", "eurosport", "tnt sport", "bt sport", "fox sport"]),
-              ("Documentary", ["discovery", "nat geo", "national geographic", "animal planet", "history", "tlc", "science", "wildlife", "travel"]),
-              ("Movies", ["movie", "movies", "cinema", "hbo", "star gold", "sony pix", "zee cinema", "cineplex", "b4u movies", "flix"]),
-              ("Kids", ["kids", "cartoon", "nick", "nickelodeon", "disney", "pogo", "hungama", "sonic", "baby", "cbbc"]),
-              ("News", ["news", "bbc", "cnn", "al jazeera", "somoy", "jamuna", "ekattor", "channel 24", "dbc", "independent", "aaj tak", "ndtv", "abp"]),
-              ("Music", ["music", "mtv", "9xm", "vh1", "sangeet", "gaan"]),
-              ("Religious", ["peace tv", "madani", "qtv", "iqra", "islamic", "makkah", "madina"])
+              ("Sports", [
+                  "sport", "sports", "cricket", "football", "espn", "bein", "willow",
+                  "sony ten", "star sports", "t sports", "eurosport", "tnt sport", "bt sport", "fox sport"
+              ]),
+              ("Kids", [
+                  "kids", "cartoon", "nick", "nickelodeon", "disney", "pogo",
+                  "hungama", "sonic", "baby", "cbbc", "sony yay", "duronto"
+              ]),
+              ("Movies", [
+                  "movie", "movies", "cinema", "hbo", "star gold", "sony pix", "sony max",
+                  "sony wah", "zee cinema", "zee action", "cineplex", "b4u movies", "flix", "filmy"
+              ]),
+              ("News", [
+                  "news", "bbc", "cnn", "al jazeera", "somoy", "jamuna", "ekattor",
+                  "channel 24", "dbc", "independent", "aaj tak", "ndtv", "abp", "ekhon"
+              ]),
+              ("Music", [
+                  "music", "mtv", "9xm", "vh1", "sangeet", "gaan", "sony mix", "zing"
+              ]),
+              ("Religious", [
+                  "peace tv", "madani", "qtv", "iqra", "islamic", "makkah", "madina"
+              ]),
+              ("Documentary", [
+                  "discovery", "nat geo", "national geographic", "animal planet",
+                  "history", "tlc", "science", "wildlife", "travel"
+              ]),
+              ("Entertainment", [
+                  "star plus", "starplus", "star jalsha", "star bharat", "star utsav",
+                  "zee tv", "zeetv", "zee bangla", "zee anmol", "colors", "sony sab",
+                  "sony aath", "sony entertainment", "sony tv", "set hd", "&tv", "and tv",
+                  "btv", "channel i", "ntv", "atn bangla", "rtv", "banglavision",
+                  "maasranga", "boishakhi", "deepto", "ekushey", "nagorik", "sa tv", "asian tv"
+              ])
           ]
 
           def detect_category(display_name, ch_obj):
               low = display_name.lower()
+              for cat_name, keywords in KEYWORD_CATS:
+                  if any(k in low for k in keywords):
+                      return cat_name
               if ch_obj and ch_obj.get("categories"):
                   for c in ch_obj["categories"]:
                       if c.lower() in CAT_MAP:
                           return CAT_MAP[c.lower()]
-              for cat_name, keywords in KEYWORD_CATS:
-                  if any(k in low for k in keywords):
-                      return cat_name
               return "Entertainment"
 
           # --- ৪. লোগো চেক, ডাউনলোড ও সেভ ---
           def ensure_logo(slug, ch_obj):
-              # সবার আগে custom_logos/ এবং তারপর logos/ চেক করা
               for folder in ("custom_logos", "logos"):
                   for ext in ("png", "jpg", "jpeg", "webp"):
                       existing = f"{folder}/{slug}.{ext}"
