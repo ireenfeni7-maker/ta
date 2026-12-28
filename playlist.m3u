@@ -1,25 +1,25 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="Andpictures.in" tvg-name="&PICTURES FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/pictures.png" group-title="Movies",&PICTURES FHD
+#EXTINF:-1 tvg-id="Andpictures.in" tvg-name="&PICTURES FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/%26pictures.png" group-title="Movies",&PICTURES FHD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=139&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="Andpictures.in" tvg-name="&PICTURES HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/pictures.png" group-title="Movies",&PICTURES HD
+#EXTINF:-1 tvg-id="Andpictures.in" tvg-name="&PICTURES HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/%26pictures.png" group-title="Movies",&PICTURES HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=132225&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="AndTV.in" tvg-name="&TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/tv.png" group-title="Entertainment",&TV HD
+#EXTINF:-1 tvg-id="AndTV.in" tvg-name="&TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/%26TV_HD.webp" group-title="Entertainment",&TV HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=140&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="AnimalPlanet.ar" tvg-name="ANIMAL PLANET HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/animal_planet.png" group-title="Documentary",ANIMAL PLANET HINDI
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=151&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ASports.pk" tvg-name="A SPORTS FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/a_sports.png" group-title="Sports",A SPORTS FHD
+#EXTINF:-1 tvg-id="ASports.pk" tvg-name="A SPORTS FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/a_sport.png" group-title="Sports",A SPORTS FHD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=12217&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="B4UMusic.in" tvg-name="B4U MUSIC HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/b4u_music.png" group-title="Music",B4U MUSIC HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=153&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ColorsCineplex.in" tvg-name="COLORS CINEPLEX HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_cineplex.png" group-title="Movies",COLORS CINEPLEX HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=470&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ColorsCineplexSuperhits.in" tvg-name="COLORS CINEPLEX SUPERHITS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/colors_cineplex_superhits.png" group-title="Movies",COLORS CINEPLEX SUPERHITS HD
+#EXTINF:-1 tvg-id="ColorsCineplexSuperhits.in" tvg-name="COLORS CINEPLEX SUPERHITS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_cineplex.png" group-title="Movies",COLORS CINEPLEX SUPERHITS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=62413&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="Colors.in" tvg-name="COLORS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors.webp" group-title="Entertainment",COLORS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=160&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ColorsInfinity.in" tvg-name="COLORS INFINITY HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_infinity.png" group-title="Entertainment",COLORS INFINITY HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=157&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="Discovery.il" tvg-name="DISCOVERY HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/discovery.png" group-title="Documentary",DISCOVERY HINDI
+#EXTINF:-1 tvg-id="Discovery.il" tvg-name="DISCOVERY HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/DISCOVERY.png" group-title="Documentary",DISCOVERY HINDI
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=164&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="JalshaMovies.in" tvg-name="JALSHA MOVIES HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/jalsha_movies.png" group-title="Movies",JALSHA MOVIES HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=117&uid=15301&extension=m3u8
@@ -49,35 +49,35 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=116&uid=1
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=198&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="StarMoviesSelect.in" tvg-name="STAR MOVIES SELECT HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/star_movies_select.png" group-title="Movies",STAR MOVIES SELECT HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=199&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="StarPlus.al" tvg-name="STAR PLUS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/star_plus.png" group-title="Entertainment",STAR PLUS HD
+#EXTINF:-1 tvg-id="StarPlus.al" tvg-name="STAR PLUS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/STAR_PLUS_HD.png" group-title="Entertainment",STAR PLUS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=200&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="StarSports1.in" tvg-name="STAR SPORTS 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/star_sports_1.jpg" group-title="Sports",STAR SPORTS 1 HD
+#EXTINF:-1 tvg-id="StarSports1.in" tvg-name="STAR SPORTS 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/STAR_SPORTS_1_HD.png" group-title="Sports",STAR SPORTS 1 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=293&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="StarSports2.in" tvg-name="STAR SPORTS 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/star_sports_2.jpg" group-title="Sports",STAR SPORTS 2 HD
+#EXTINF:-1 tvg-id="StarSports2.in" tvg-name="STAR SPORTS 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/STAR_SPORTS_2_HD.png" group-title="Sports",STAR SPORTS 2 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=298&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="StarSportsSelect1.in" tvg-name="STAR SPORTS SELECT 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/star_sports_select_1.jpg" group-title="Sports",STAR SPORTS SELECT 1 HD
+#EXTINF:-1 tvg-id="StarSportsSelect1.in" tvg-name="STAR SPORTS SELECT 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/star_sport_select_1.png" group-title="Sports",STAR SPORTS SELECT 1 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=299&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="StarSportsSelect2.in" tvg-name="STAR SPORTS SELECT 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/star_sports_select_2.jpg" group-title="Sports",STAR SPORTS SELECT 2 HD
+#EXTINF:-1 tvg-id="StarSportsSelect2.in" tvg-name="STAR SPORTS SELECT 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/star_sport_select_2.png" group-title="Sports",STAR SPORTS SELECT 2 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=300&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="SunPlusTV.cm" tvg-name="SUN TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/sun_tv.png" group-title="Entertainment",SUN TV HD
+#EXTINF:-1 tvg-id="SunPlusTV.cm" tvg-name="SUN TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/Sun_TV.png" group-title="Entertainment",SUN TV HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=43421&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 1 HD" group-title="Sports",Sony Ten Sports 1 HD
+#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_1.png" group-title="Sports",Sony Ten Sports 1 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=289&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 2 HD" group-title="Sports",Sony Ten Sports 2 HD
+#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_2.png" group-title="Sports",Sony Ten Sports 2 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=290&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 3 HD" group-title="Sports",Sony Ten Sports 3 HD
+#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 3 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_3.webp" group-title="Sports",Sony Ten Sports 3 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=291&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 4 HD" group-title="Sports",Sony Ten Sports 4 HD
+#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 4 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_4.png" group-title="Sports",Sony Ten Sports 4 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=105349&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 5 HD" group-title="Sports",Sony Ten Sports 5 HD
+#EXTINF:-1 tvg-id="" tvg-name="Sony Ten Sports 5 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_5.png" group-title="Sports",Sony Ten Sports 5 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=105350&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="SonySportsTen1.in" tvg-name="TEN SPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ten_sports.png" group-title="Sports",TEN SPORTS HD
+#EXTINF:-1 tvg-id="SonySportsTen1.in" tvg-name="TEN SPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/TEN_SPORTS_HD.png" group-title="Sports",TEN SPORTS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=301&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="TSports.bd" tvg-name="T SPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/t_sports.png" group-title="Sports",T SPORTS HD
+#EXTINF:-1 tvg-id="TSports.bd" tvg-name="T SPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/T_sports_hd.png" group-title="Sports",T SPORTS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=48010&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="Unite8Sports1.in" tvg-name="UNITE8 SPORTS 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/unite8_sports_1.webp" group-title="Sports",UNITE8 SPORTS 1 HD
+#EXTINF:-1 tvg-id="Unite8Sports1.in" tvg-name="UNITE8 SPORTS 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/unite8_sport_1.webp" group-title="Sports",UNITE8 SPORTS 1 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=134124&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="Unite8Sports2.in" tvg-name="UNITE8 SPORTS 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/unite8_sports_2.webp" group-title="Sports",UNITE8 SPORTS 2 HD
+#EXTINF:-1 tvg-id="Unite8Sports2.in" tvg-name="UNITE8 SPORTS 2 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/unite8_sport_2.webp" group-title="Sports",UNITE8 SPORTS 2 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=134125&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ZEE BANGLA HD" group-title="Entertainment",ZEE BANGLA HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=120&uid=15301&extension=m3u8
