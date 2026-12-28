@@ -27,7 +27,7 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=157&uid=1
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=164&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="Eurosport.fr" tvg-name="EUROSPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/EUROSPORTS_HD.jpg" group-title="Sports",EUROSPORTS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=272&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="GEMEntertainment.tr" tvg-name="GEO ENTERTAINMENT HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/geo_entertainment.png" group-title="Entertainment",GEO ENTERTAINMENT HD
+#EXTINF:-1 tvg-id="GEMEntertainment.tr" tvg-name="GEO ENTERTAINMENT HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/GEO%20ENTERTAINMENT.png" group-title="Entertainment",GEO ENTERTAINMENT HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=410&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="GeoSuper.pk" tvg-name="GEO SUPER HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/GEO_SUPER.png" group-title="Sports",GEO SUPER HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=274&uid=15301&extension=m3u8
