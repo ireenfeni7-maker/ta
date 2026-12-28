@@ -1,4 +1,4 @@
-name: Update MAC, URL & Build Playlist
+name: Update MAC, URL, Logos & Build Playlist
 
 on:
   workflow_dispatch:
@@ -11,6 +11,11 @@ on:
         description: 'নতুন সার্ভার URL (যেমন: http://tv.cloudcdn.me:80/live.ts) - না বদলাতে চাইলে ফাঁকা রাখুন'
         required: false
         default: ''
+      clear_auto_logos:
+        description: 'আগের ডাউনলোড করা ভুল লোগো মুছে নতুন করে সাজাতে চান?'
+        type: boolean
+        required: false
+        default: false
   push:
     branches:
       - main
@@ -34,19 +39,213 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Update MAC/URL in .m3u8 files and build playlist.m3u
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          pip install -q requests
+
+      - name: Update MAC/URL, Download Logos & Build playlist.m3u
         env:
           NEW_MAC: ${{ github.event.inputs.new_mac }}
           NEW_URL: ${{ github.event.inputs.new_url }}
+          CLEAR_AUTO_LOGOS: ${{ github.event.inputs.clear_auto_logos }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python3 - << 'EOF'
           import os
           import re
           import glob
+          import difflib
+          import subprocess
+          import requests
 
           new_mac = os.environ.get("NEW_MAC", "").strip()
           new_url = os.environ.get("NEW_URL", "").strip().rstrip("/")
+          clear_auto_logos = os.environ.get("CLEAR_AUTO_LOGOS", "").lower() == "true"
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
 
+          os.makedirs("logos", exist_ok=True)
+
+          # চেকবক্সে টিক দেওয়া থাকলে আগের অটো-ডাউনলোড করা লোগো মুছে ফেলা
+          if clear_auto_logos:
+              print("Clearing old auto-downloaded logos in logos/ folder...")
+              for old_file in glob.glob("logos/*"):
+                  if os.path.isfile(old_file):
+                      os.remove(old_file)
+
+          # --- ১. iptv-org ডাটাবেজ ডাউনলোড ---
+          print("Fetching iptv-org channels and logos database...")
+          channels_data = requests.get("https://iptv-org.github.io/api/channels.json", timeout=30).json()
+          logos_data = requests.get("https://iptv-org.github.io/api/logos.json", timeout=30).json()
+
+          channel_logos = {}
+          for item in logos_data:
+              cid = item.get("channel")
+              url = item.get("url")
+              if not cid or not url:
+                  continue
+              fmt = (item.get("format") or "").upper()
+              in_use = bool(item.get("in_use"))
+              score = (2 if in_use else 0) + (3 if fmt in ("PNG", "JPG", "JPEG", "WEBP") else 1)
+              if cid not in channel_logos or score > channel_logos[cid][0]:
+                  channel_logos[cid] = (score, fmt, url)
+
+          def norm(text):
+              t = text.lower().replace("&", " and ")
+              t = re.sub(r"[^a-z0-9\s]", " ", t)
+              return re.sub(r"\s+", " ", t).strip()
+
+          def norm_singular(text):
+              return re.sub(r"\bsports\b", "sport", norm(text))
+
+          exact_index = {}
+          alt_index = {}
+          singular_index = {}
+
+          for ch in channels_data:
+              cid = ch.get("id")
+              cname = ch.get("name", "")
+              if not cid or not cname:
+                  continue
+              has_logo = cid in channel_logos
+              priority = (1 if has_logo else 0) + (1 if not ch.get("closed") else 0)
+
+              n = norm(cname)
+              if n and (n not in exact_index or priority > exact_index[n][0]):
+                  exact_index[n] = (priority, ch)
+
+              ns = norm_singular(cname)
+              if ns and (ns not in singular_index or priority > singular_index[ns][0]):
+                  singular_index[ns] = (priority, ch)
+
+              for alt in ch.get("alt_names") or []:
+                  na = norm(alt)
+                  if na and (na not in alt_index or priority > alt_index[na][0]):
+                      alt_index[na] = (priority, ch)
+
+          all_names = list(exact_index.keys())
+
+          # --- ২. নামের অতিরিক্ত ট্যাগ বাদ দিয়ে মূল নাম বের করা ---
+          STRIP_TAGS = {
+              "fhd", "uhd", "hd", "sd", "4k", "8k", "1080p", "720p", "480p",
+              "hevc", "h265", "h264", "raw", "vip", "bk", "backup", "alt",
+              "uk", "us", "usa", "nz", "au", "aus", "ca", "in", "ind", "bd",
+              "pk", "eu", "asia", "me", "put", "intl", "global",
+              "english", "eng", "hindi", "hin", "bangla", "bengali", "ben",
+              "urdu", "tamil", "telugu", "malayalam", "kannada", "marathi", "punjabi"
+          }
+
+          def get_base_name(filename_no_ext):
+              raw = filename_no_ext.replace("_", " ").replace("-", " ")
+              raw = re.sub(r"[()\[\]|]", " ", raw)
+              words = [w for w in raw.split() if w.lower() not in STRIP_TAGS]
+              base = " ".join(words).strip()
+              return base if base else raw.strip()
+
+          def find_channel(base_name):
+              n = norm(base_name)
+              if n in exact_index:
+                  return exact_index[n][1]
+              if n in alt_index:
+                  return alt_index[n][1]
+              if f"{n} channel" in exact_index:
+                  return exact_index[f"{n} channel"][1]
+              ns = norm_singular(base_name)
+              if ns in singular_index:
+                  return singular_index[ns][1]
+              matches = difflib.get_close_matches(n, all_names, n=1, cutoff=0.88)
+              if matches:
+                  return exact_index[matches[0]][1]
+              return None
+
+          # --- ৩. ক্যাটাগরি নির্ধারণ ---
+          CAT_MAP = {
+              "sports": "Sports",
+              "documentary": "Documentary",
+              "news": "News",
+              "movies": "Movies",
+              "kids": "Kids",
+              "music": "Music",
+              "religious": "Religious",
+              "entertainment": "Entertainment",
+              "lifestyle": "Lifestyle",
+              "science": "Documentary",
+              "education": "Documentary",
+              "comedy": "Entertainment",
+              "series": "Entertainment"
+          }
+
+          KEYWORD_CATS = [
+              ("Sports", ["sport", "sports", "cricket", "football", "espn", "bein", "willow", "sony ten", "star sports", "t sports", "eurosport", "tnt sport", "bt sport", "fox sport"]),
+              ("Documentary", ["discovery", "nat geo", "national geographic", "animal planet", "history", "tlc", "science", "wildlife", "travel"]),
+              ("Movies", ["movie", "movies", "cinema", "hbo", "star gold", "sony pix", "zee cinema", "cineplex", "b4u movies", "flix"]),
+              ("Kids", ["kids", "cartoon", "nick", "nickelodeon", "disney", "pogo", "hungama", "sonic", "baby", "cbbc"]),
+              ("News", ["news", "bbc", "cnn", "al jazeera", "somoy", "jamuna", "ekattor", "channel 24", "dbc", "independent", "aaj tak", "ndtv", "abp"]),
+              ("Music", ["music", "mtv", "9xm", "vh1", "sangeet", "gaan"]),
+              ("Religious", ["peace tv", "madani", "qtv", "iqra", "islamic", "makkah", "madina"])
+          ]
+
+          def detect_category(display_name, ch_obj):
+              low = display_name.lower()
+              if ch_obj and ch_obj.get("categories"):
+                  for c in ch_obj["categories"]:
+                      if c.lower() in CAT_MAP:
+                          return CAT_MAP[c.lower()]
+              for cat_name, keywords in KEYWORD_CATS:
+                  if any(k in low for k in keywords):
+                      return cat_name
+              return "Entertainment"
+
+          # --- ৪. লোগো চেক, ডাউনলোড ও সেভ ---
+          def ensure_logo(slug, ch_obj):
+              # সবার আগে custom_logos/ এবং তারপর logos/ চেক করা
+              for folder in ("custom_logos", "logos"):
+                  for ext in ("png", "jpg", "jpeg", "webp"):
+                      existing = f"{folder}/{slug}.{ext}"
+                      if os.path.exists(existing):
+                          return existing
+
+              if not ch_obj:
+                  return None
+              cid = ch_obj.get("id")
+              if cid not in channel_logos:
+                  return None
+
+              _, fmt, url = channel_logos[cid]
+              try:
+                  resp = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+                  if resp.status_code != 200 or not resp.content:
+                      return None
+
+                  ctype = resp.headers.get("Content-Type", "").lower()
+                  if fmt == "SVG" or "svg" in ctype or url.lower().endswith(".svg"):
+                      tmp_svg = f"/tmp/{slug}.svg"
+                      out_png = f"logos/{slug}.png"
+                      with open(tmp_svg, "wb") as f:
+                          f.write(resp.content)
+                      res = subprocess.run(
+                          ["rsvg-convert", "-w", "400", "-o", out_png, tmp_svg],
+                          capture_output=True
+                      )
+                      if res.returncode == 0 and os.path.exists(out_png):
+                          return out_png
+                      return None
+                  else:
+                      ext = "png"
+                      if "jpeg" in ctype or "jpg" in ctype or url.lower().endswith((".jpg", ".jpeg")):
+                          ext = "jpg"
+                      elif "webp" in ctype or url.lower().endswith(".webp"):
+                          ext = "webp"
+                      out_path = f"logos/{slug}.{ext}"
+                      with open(out_path, "wb") as f:
+                          f.write(resp.content)
+                      return out_path
+              except Exception as e:
+                  print(f"Failed downloading logo for {slug}: {e}")
+                  return None
+
+          # --- ৫. সব .m3u8 ফাইল প্রসেস এবং playlist.m3u তৈরি ---
           m3u8_files = sorted(glob.glob("*.m3u8"))
           playlist_lines = ["#EXTM3U"]
 
@@ -56,7 +255,6 @@ jobs:
 
               updated = content
 
-              # ১. সার্ভার URL পরিবর্তন (যেমন: http://tv.cloudcdn.me:80/live.ts)
               if new_url:
                   updated = re.sub(
                       r"^(https?://[^\s?\r\n]+)(\?[^\r\n]*)$",
@@ -65,14 +263,12 @@ jobs:
                       flags=re.MULTILINE
                   )
 
-              # ২. ডাবল MAC ঠিক করা: deviceMac= থাকলে অতিরিক্ত mac= মুছে ফেলা
               if "deviceMac=" in updated:
                   updated = re.sub(r"\?mac=[^&\s\r\n]+&", "?", updated)
                   updated = re.sub(r"&mac=[^&\s\r\n]+", "", updated)
               else:
                   updated = re.sub(r"([?&])mac=", r"\1deviceMac=", updated)
 
-              # ৩. শুধু deviceMac= এ নতুন MAC এড্রেস বসানো
               if new_mac:
                   updated = re.sub(
                       r"(deviceMac=)([^&\s\r\n]+)",
@@ -84,12 +280,26 @@ jobs:
                   with open(filepath, "w", encoding="utf-8") as f:
                       f.write(updated)
 
-              # ৪. playlist.m3u এর জন্য চ্যানেলের নাম ও স্ট্রিম লিংক সংগ্রহ
-              channel_name = os.path.splitext(filepath)[0].replace("_", " ")
+              name_no_ext = os.path.splitext(filepath)[0]
+              display_name = name_no_ext.replace("_", " ").strip()
+              base_name = get_base_name(name_no_ext)
+              slug = re.sub(r"[^a-z0-9]+", "_", base_name.lower()).strip("_")
+
+              ch_obj = find_channel(base_name)
+              category = detect_category(display_name, ch_obj)
+              logo_path = ensure_logo(slug, ch_obj)
+
+              tvg_id = ch_obj.get("id", "") if ch_obj else ""
+              tvg_logo = f"https://raw.githubusercontent.com/{repo}/main/{logo_path}" if logo_path else ""
+
               match = re.search(r"^(https?://[^\s\r\n]+)$", updated, flags=re.MULTILINE)
               if match:
                   stream_url = match.group(1)
-                  playlist_lines.append(f"#EXTINF:-1,{channel_name}")
+                  extinf = f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{display_name}"'
+                  if tvg_logo:
+                      extinf += f' tvg-logo="{tvg_logo}"'
+                  extinf += f' group-title="{category}",{display_name}'
+                  playlist_lines.append(extinf)
                   playlist_lines.append(stream_url)
 
           with open("playlist.m3u", "w", encoding="utf-8") as f:
@@ -100,9 +310,9 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add -- *.m3u8 playlist.m3u
+          git add -A -- *.m3u8 playlist.m3u logos/
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update deviceMac/URL and rebuild playlist.m3u"
+            git commit -m "Auto-update MAC/URL, logos and rebuild playlist.m3u"
             git push
           else
             echo "No changes detected."
