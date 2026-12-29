@@ -9,21 +9,21 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=140&uid=1
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=151&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ARYDigital.pk" tvg-name="ARY DIGITAL HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ary_digital.png" group-title="Entertainment",ARY DIGITAL HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=382&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ATNBangla.bd" tvg-name="ATN BANGLA HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/atn_bangla.png" group-title="Entertainment",ATN BANGLA HD
+#EXTINF:-1 tvg-id="ATNBangla.bd" tvg-name="ATN BANGLA HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/atn_bangla.png" group-title="Entertainment",ATN BANGLA HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=81&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ASports.pk" tvg-name="A SPORTS FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/a_sport.png" group-title="Sports",A SPORTS FHD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=12217&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="AsianTV.bd" tvg-name="Asian TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/asian_tv.png" group-title="Entertainment",Asian TV HD
+#EXTINF:-1 tvg-id="AsianTV.bd" tvg-name="Asian TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/asian_tv.png" group-title="Entertainment",Asian TV HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=80&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ATNNews.af" tvg-name="Atn News" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/atn_news.png" group-title="News",Atn News
+#EXTINF:-1 tvg-id="ATNNews.af" tvg-name="Atn News" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/atn_news.png" group-title="News",Atn News
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=83&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="B4UMusic.in" tvg-name="B4U MUSIC HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/b4u_music.png" group-title="Music",B4U MUSIC HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=153&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="BoishakhiTV.bd" tvg-name="BOISHAKHI TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/boishakhi_tv.png" group-title="Entertainment",BOISHAKHI TV
+#EXTINF:-1 tvg-id="BoishakhiTV.bd" tvg-name="BOISHAKHI TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/boishakhi_tv.png" group-title="Entertainment",BOISHAKHI TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=86&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="BanglaVision.bd" tvg-name="Banglavision HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/banglavision.png" group-title="Entertainment",Banglavision HD
+#EXTINF:-1 tvg-id="BanglaVision.bd" tvg-name="Banglavision HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/banglavision.png" group-title="Entertainment",Banglavision HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=84&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="BijoyTV.bd" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/bijoy_tv.png" group-title="News",Bijoy TV
+#EXTINF:-1 tvg-id="BijoyTV.bd" tvg-name="Bijoy TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/bijoy_tv.png" group-title="News",Bijoy TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=85&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ColorsBangla.in" tvg-name="COLORS BANGLA HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_bangla.png" group-title="Entertainment",COLORS BANGLA HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=92&uid=15301&extension=m3u8
@@ -35,23 +35,23 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=62413&uid
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=160&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ColorsInfinity.in" tvg-name="COLORS INFINITY HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_infinity.png" group-title="Entertainment",COLORS INFINITY HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=157&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="Channel24.bd" tvg-name="Channel 24 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/channel_24.png" group-title="News",Channel 24 HD
+#EXTINF:-1 tvg-id="Channel24.bd" tvg-name="Channel 24 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/channel_24.png" group-title="News",Channel 24 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=87&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S UK" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/channel_s.png" group-title="Entertainment",Channel S UK
+#EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S UK" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/channel_s.png" group-title="Entertainment",Channel S UK
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=91&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ChannelI.bd" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/channel_i.png" group-title="Entertainment",Channel i
+#EXTINF:-1 tvg-id="ChannelI.bd" tvg-name="Channel i" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/channel_i.png" group-title="Entertainment",Channel i
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=89&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="Discovery.il" tvg-name="DISCOVERY HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/DISCOVERY.png" group-title="Documentary",DISCOVERY HINDI
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=164&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="DeshTV.bd" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/desh_tv.png" group-title="News",Desh TV
+#EXTINF:-1 tvg-id="DeshTV.bd" tvg-name="Desh TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/desh_tv.png" group-title="News",Desh TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=93&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="Eurosport.fr" tvg-name="EUROSPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/EUROSPORTS_HD.jpg" group-title="Sports",EUROSPORTS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=272&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="EkattorTV.bd" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ekattor_tv.png" group-title="News",Ekattor TV
+#EXTINF:-1 tvg-id="EkattorTV.bd" tvg-name="Ekattor TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ekattor_tv.png" group-title="News",Ekattor TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=95&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="EkusheyTV.bd" tvg-name="Ekushey TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ekushey_tv.png" group-title="Entertainment",Ekushey TV
+#EXTINF:-1 tvg-id="EkusheyTV.bd" tvg-name="Ekushey TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ekushey_tv.png" group-title="Entertainment",Ekushey TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=96&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="GaziTV.bd" tvg-name="GAZI TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/gazi_tv.png" group-title="Entertainment",GAZI TV
+#EXTINF:-1 tvg-id="GaziTV.bd" tvg-name="GAZI TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/gazi_tv.png" group-title="Entertainment",GAZI TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=98&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="GEMEntertainment.tr" tvg-name="GEO ENTERTAINMENT HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/GEO%20ENTERTAINMENT.png" group-title="Entertainment",GEO ENTERTAINMENT HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=410&uid=15301&extension=m3u8
@@ -61,17 +61,17 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=274&uid=1
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=422&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="HumTV.pk" tvg-name="HUM TV HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/hum_tv.png" group-title="Entertainment",HUM TV HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=423&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="IndependentTV.bd" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/independent_tv.png" group-title="News",Independent TV
+#EXTINF:-1 tvg-id="IndependentTV.bd" tvg-name="Independent TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/independent_tv.png" group-title="News",Independent TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=99&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="JalshaMovies.in" tvg-name="JALSHA MOVIES HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/jalsha_movies.png" group-title="Movies",JALSHA MOVIES HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=117&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="JamunaTV.bd" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/jamuna_tv.png" group-title="News",Jamuna TV
+#EXTINF:-1 tvg-id="JamunaTV.bd" tvg-name="Jamuna TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/jamuna_tv.png" group-title="News",Jamuna TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=100&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="MoviesNow.in" tvg-name="MOVIES NOW HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/movies_now.png" group-title="Movies",MOVIES NOW HD
+#EXTINF:-1 tvg-id="MoviesNow.in" tvg-name="MOVIES NOW HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/movies_now.png" group-title="Movies",MOVIES NOW HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=162&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="MohonaTV.bd" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/mohona_tv.png" group-title="Entertainment",Mohona TV
+#EXTINF:-1 tvg-id="MohonaTV.bd" tvg-name="Mohona TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/Mohona_TV.png" group-title="Entertainment",Mohona TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=103&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="MyTV.bd" tvg-name="My TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/my_tv.png" group-title="Entertainment",My TV
+#EXTINF:-1 tvg-id="MyTV.bd" tvg-name="My TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/my_tv.png" group-title="Entertainment",My TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=106&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="NationalGeographic.bg" tvg-name="NATIONAL GEOGRAPHIC ENGLISH" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/national_geographic.png" group-title="Documentary",NATIONAL GEOGRAPHIC ENGLISH
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=125057&uid=15301&extension=m3u8
@@ -79,19 +79,19 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=125057&ui
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=176&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="NationalGeographicWild.ca" tvg-name="NAT GEO WILD HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/nat_geo_wild.png" group-title="Documentary",NAT GEO WILD HINDI
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=177&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="NTV.ae" tvg-name="NTV UK" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ntv.png" group-title="Entertainment",NTV UK
+#EXTINF:-1 tvg-id="NTV.ae" tvg-name="NTV UK" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ntv.png" group-title="Entertainment",NTV UK
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=110&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="NTV.ae" tvg-name="NTV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ntv.png" group-title="Entertainment",NTV
+#EXTINF:-1 tvg-id="NTV.ae" tvg-name="NTV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ntv.png" group-title="Entertainment",NTV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=109&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="News24.al" tvg-name="News 24 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/news_24.png" group-title="News",News 24 HD
+#EXTINF:-1 tvg-id="News24.al" tvg-name="News 24 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/news_24.png" group-title="News",News 24 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=107&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="PTVSports.pk" tvg-name="PTV SPORTS FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ptv_sport.png" group-title="Sports",PTV SPORTS FHD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=278&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="PTVSports.pk" tvg-name="PTV SPORTS HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ptv_sport.png" group-title="Sports",PTV SPORTS HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=279&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="RTV.at" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/rtv.png" group-title="Entertainment",RTV
+#EXTINF:-1 tvg-id="RTV.at" tvg-name="RTV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/rtv.png" group-title="Entertainment",RTV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=112&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="SATV.bd" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/sa_tv.png" group-title="Entertainment",SA TV
+#EXTINF:-1 tvg-id="SATV.bd" tvg-name="SA TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sa_tv.png" group-title="Entertainment",SA TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=114&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="SkySportsPremierLeague.ie" tvg-name="SKY SPORTS PREMIER LEAGUE FHD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sky_sport_premier_league.png" group-title="Sports",SKY SPORTS PREMIER LEAGUE FHD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=286&uid=15301&extension=m3u8
