@@ -7,7 +7,7 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=132225&ui
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=140&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="AnimalPlanet.ar" tvg-name="ANIMAL PLANET HINDI" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/animal_planet.png" group-title="Documentary",ANIMAL PLANET HINDI
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=151&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="ARYDigital.pk" tvg-name="ARY DIGITAL HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/ary_digital.png" group-title="Entertainment",ARY DIGITAL HD
+#EXTINF:-1 tvg-id="ARYDigital.pk" tvg-name="ARY DIGITAL HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/ARY_Digital.png" group-title="Entertainment",ARY DIGITAL HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=382&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ATNBangla.bd" tvg-name="ATN BANGLA HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/atn_bangla.png" group-title="Entertainment",ATN BANGLA HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=81&uid=15301&extension=m3u8
@@ -131,7 +131,7 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=300&uid=1
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=43421&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Somoy TV" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/somoy_tv.png" group-title="News",Somoy TV
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=115&uid=15301&extension=m3u8
-#EXTINF:-1 tvg-id="SonyAath.in" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/logos/sony_aath.png" group-title="Entertainment",Sony Aath
+#EXTINF:-1 tvg-id="SonyAath.in" tvg-name="Sony Aath" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_aath.png" group-title="Entertainment",Sony Aath
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=44150&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="SonySportsTen1.in" tvg-name="Sony Ten Sports 1 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/sony_ten_sport_1.png" group-title="Sports",Sony Ten Sports 1 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=289&uid=15301&extension=m3u8
