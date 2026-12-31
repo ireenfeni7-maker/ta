@@ -35,6 +35,8 @@ http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=62413&uid
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=160&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ColorsInfinity.in" tvg-name="COLORS INFINITY HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/colors_infinity.png" group-title="Entertainment",COLORS INFINITY HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=157&uid=15301&extension=m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CRICBUZZ HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/CRICBUZZ_HD.png" group-title="Entertainment",CRICBUZZ HD
+http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=128494&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="Channel24.bd" tvg-name="Channel 24 HD" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/channel_24.png" group-title="News",Channel 24 HD
 http://tv.cloudcdn.me:80/live.ts?deviceMac=00:1A:79:0E:F8:A1&channelId=87&uid=15301&extension=m3u8
 #EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S UK" tvg-logo="https://raw.githubusercontent.com/ireenfeni7-maker/ta/main/custom_logos/channel_s.png" group-title="Entertainment",Channel S UK
